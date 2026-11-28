@@ -70,18 +70,17 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 
 ## The rules
 
-10 rules. Full text in [SKILL.md](./skills/i-have-adhd/SKILL.md).
+9 rules. Full text in [SKILL.md](./skills/i-have-adhd/SKILL.md).
 
 1. Lead with the next action.
 2. Number multi-step tasks.
 3. End with one concrete next step.
 4. Suppress tangents.
 5. Restate state every turn.
-6. Specific time estimates (minutes, not "a bit").
-7. Make wins visible.
-8. Matter-of-fact errors.
-9. Cap lists to 5 items.
-10. No preamble. No recap. No closers.
+6. Make wins visible.
+7. Matter-of-fact errors.
+8. Cap lists to 5 items.
+9. No preamble. No recap. No closers.
 
 ## Tune it
 
@@ -95,6 +94,31 @@ claude plugin install i-have-adhd@i-have-adhd
 ```
 
 Restart your coding assistant, then re-invoke `/i-have-adhd`.
+
+## Customizing this fork
+
+This is a personal fork of [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd). Change from upstream: the "give time estimates" rule is removed.
+
+To customize:
+
+1. Edit `skills/i-have-adhd/SKILL.md` (the source of truth). Add, delete, or reword rules; keep headings numbered.
+2. Mirror the change in `.cursor/skills/i-have-adhd/SKILL.md` (copy the file), and in `skills/i-have-adhd/agents/gemini.toml` if you use Gemini.
+3. Commit and push to `main`.
+4. Pull it into your installed skill (Copilot and Claude read `~/.agents/skills/i-have-adhd`):
+
+```powershell
+# Windows: the installed skill is a git clone of this fork
+cd $env:USERPROFILE\.agents\skills\i-have-adhd; git pull
+```
+
+```bash
+# macOS/Linux
+cd ~/.agents/skills/i-have-adhd && git pull
+```
+
+5. Start a new session and re-invoke `/i-have-adhd`.
+
+To sync with upstream: `git remote add upstream https://github.com/ayghri/i-have-adhd.git`, `git fetch upstream`, `git merge upstream/main`. Expect a conflict if upstream edits the removed rule; keep it removed.
 
 ## Credits
 
