@@ -104,7 +104,7 @@ To customize:
 1. Edit `skills/i-have-adhd/SKILL.md` (the source of truth). Add, delete, or reword rules; keep headings numbered.
 2. Mirror the change in `.cursor/skills/i-have-adhd/SKILL.md` (copy the file), and in `skills/i-have-adhd/agents/gemini.toml` if you use Gemini.
 3. Commit and push to `main`.
-4. Pull it into your installed skill (Copilot and Claude read `~/.agents/skills/i-have-adhd`):
+4. Pull it into your installed skill. Install once by cloning the fork and linking its skill folder where Copilot/Claude read skills (`~/.agents/skills`); after that, `git pull` is all you need:
 
 ```powershell
 # Windows: the installed skill is a git clone of this fork
