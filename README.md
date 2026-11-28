@@ -104,22 +104,10 @@ To customize:
 1. Edit `skills/i-have-adhd/SKILL.md` (the source of truth). Add, delete, or reword rules; keep headings numbered.
 2. Mirror the change in `.cursor/skills/i-have-adhd/SKILL.md` (copy the file), and in `skills/i-have-adhd/agents/gemini.toml` if you use Gemini.
 3. Commit and push to `main`.
-4. Pull it into your installed skill. Install once by cloning the fork and linking its skill folder where Copilot/Claude read skills (`~/.agents/skills`); after that, `git pull` is all you need:
-
-```powershell
-# Windows: one-time install
-git clone https://github.com/juliamuiruri4/i-have-adhd $env:USERPROFILE\.agents\repos\i-have-adhd
-New-Item -ItemType Junction -Path $env:USERPROFILE\.agents\skills\i-have-adhd -Target $env:USERPROFILE\.agents\repos\i-have-adhd\skills\i-have-adhd
-# Later updates
-git -C $env:USERPROFILE\.agents\repos\i-have-adhd pull
-```
+4. Reinstall from your fork with the [skills CLI](https://github.com/vercel-labs/skills) (it links the skill for Copilot, Claude, and others):
 
 ```bash
-# macOS/Linux: one-time install
-git clone https://github.com/juliamuiruri4/i-have-adhd ~/.agents/repos/i-have-adhd
-ln -s ~/.agents/repos/i-have-adhd/skills/i-have-adhd ~/.agents/skills/i-have-adhd
-# Later updates
-git -C ~/.agents/repos/i-have-adhd pull
+npx skills add juliamuiruri4/i-have-adhd --skill i-have-adhd -g -y
 ```
 
 5. Start a new session and re-invoke `/i-have-adhd`.
