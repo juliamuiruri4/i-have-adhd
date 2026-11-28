@@ -107,13 +107,19 @@ To customize:
 4. Pull it into your installed skill. Install once by cloning the fork and linking its skill folder where Copilot/Claude read skills (`~/.agents/skills`); after that, `git pull` is all you need:
 
 ```powershell
-# Windows: the installed skill is a git clone of this fork
-cd $env:USERPROFILE\.agents\skills\i-have-adhd; git pull
+# Windows: one-time install
+git clone https://github.com/juliamuiruri4/i-have-adhd $env:USERPROFILE\.agents\repos\i-have-adhd
+New-Item -ItemType Junction -Path $env:USERPROFILE\.agents\skills\i-have-adhd -Target $env:USERPROFILE\.agents\repos\i-have-adhd\skills\i-have-adhd
+# Later updates
+git -C $env:USERPROFILE\.agents\repos\i-have-adhd pull
 ```
 
 ```bash
-# macOS/Linux
-cd ~/.agents/skills/i-have-adhd && git pull
+# macOS/Linux: one-time install
+git clone https://github.com/juliamuiruri4/i-have-adhd ~/.agents/repos/i-have-adhd
+ln -s ~/.agents/repos/i-have-adhd/skills/i-have-adhd ~/.agents/skills/i-have-adhd
+# Later updates
+git -C ~/.agents/repos/i-have-adhd pull
 ```
 
 5. Start a new session and re-invoke `/i-have-adhd`.
